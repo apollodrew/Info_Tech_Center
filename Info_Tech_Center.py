@@ -56,5 +56,8 @@ random_text = tk.Button(
     padx=10,
     pady=10
 )
+
+random_text.pack(pady=10)
+
 # Keep the window running
 window.mainloop()
