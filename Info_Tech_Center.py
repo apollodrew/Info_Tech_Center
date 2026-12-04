@@ -6,14 +6,20 @@ window = tk.Tk()
 window.title("Car Welcome Screen")
 window.geometry("1920x1080")
 window.configure(bg="#101820")
-
-
+import random
+gasper = random.randint(0, 100)
 # Function to open the new window
 def open_new_window():
     new_window = tk.Toplevel(window)
     new_window.title("Dashboard")
     new_window.geometry("1920x1080")
     new_window.configure(bg="#101820")
+
+    # Hide the old window
+    window.withdraw()
+
+    # Close the old window when the new one closes
+    new_window.protocol("WM_DELETE_WINDOW", window.destroy)
 
     # Add content to the new window
     new_label = tk.Label(
@@ -24,13 +30,18 @@ def open_new_window():
         bg="#101820"
     )
 
-    new_label.pack(pady=100)
+    new_label.pack(pady=10)
 
-    # Hide the old window
-    window.withdraw()
+    gas = tk.Label(
+        new_window,
+        text="Gas = "+ str(gasper) +"%",
+        font=("Arial", 20, "bold"),
+        fg="white",
+        bg="#101820"
+    )
 
-    # Close the old window when the new one closes
-    new_window.protocol("WM_DELETE_WINDOW", window.destroy)
+    gas.pack(pady = 10)
+
 
 
 # Welcome message
