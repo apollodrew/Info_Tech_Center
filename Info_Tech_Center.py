@@ -3,61 +3,74 @@ import tkinter as tk
 # Create the main window
 window = tk.Tk()
 
-# Set window title
 window.title("Car Welcome Screen")
-
-# Set screen size
-window.geometry("800x480000")
-
-# Set background color
+window.geometry("1920x1080")
 window.configure(bg="#101820")
 
-# Create welcome message
+
+# Function to open the new window
+def open_new_window():
+    new_window = tk.Toplevel(window)
+    new_window.title("Dashboard")
+    new_window.geometry("1920x1080")
+    new_window.configure(bg="#101820")
+
+    # Add content to the new window
+    new_label = tk.Label(
+        new_window,
+        text="WELCOME TO YOUR DASHBOARD",
+        font=("Arial", 80, "bold"),
+        fg="white",
+        bg="#101820"
+    )
+
+    new_label.pack(pady=100)
+
+    # Hide the old window
+    window.withdraw()
+
+    # Close the old window when the new one closes
+    new_window.protocol("WM_DELETE_WINDOW", window.destroy)
+
+
+# Welcome message
 welcome_label = tk.Label(
     window,
     text="WELCOME",
-    font=("Arial", 40, "bold"),
+    font=("Arial", 100, "bold"),
     fg="white",
     bg="#101820"
 )
 
-welcome_label.pack(pady=60)
+welcome_label.pack(pady=30)
 
-# Create driver message
+
+# Driver message
 driver_label = tk.Label(
     window,
     text="Your journey starts here!",
-    font=("Arial", 20),
+    font=("Arial", 50),
     fg="#40C4FF",
     bg="#101820"
 )
 
 driver_label.pack(pady=20)
 
-# Create start button
+
+# Start button
 start_button = tk.Button(
     window,
     text="START YOUR JOURNEY",
-    font=("Arial", 16, "bold"),
+    font=("Arial", 64, "bold"),
     bg="#1687C9",
     fg="white",
-    padx=20,
-    pady=10
+    padx=0,
+    pady=0,
+    command=open_new_window
 )
 
-start_button.pack(pady=30)
+start_button.pack(pady=120)
 
-random_text = tk.Button(
-    window,
-    text="AAAAA",
-    font=("Arial", 75, "bold"),
-    bg="#ffdd00",
-    fg="#000000",
-    padx=10,
-    pady=10
-)
-
-random_text.pack(pady=10)
 
 # Keep the window running
 window.mainloop()
