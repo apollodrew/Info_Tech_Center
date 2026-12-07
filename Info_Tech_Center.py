@@ -30,7 +30,7 @@ def open_new_window():
         bg="#101820"
     )
 
-    new_label.pack(pady=10)
+    new_label.pack(pady=100)
 
     gas = tk.Label(
         new_window,
