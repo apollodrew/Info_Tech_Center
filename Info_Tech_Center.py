@@ -18,7 +18,7 @@ def open_new_window():
         fg="white",
         bg="#101820"
     )
-
+    #                                       put weather here
     new_label.pack(pady=100)
 
     gas = tk.Label(
@@ -40,5 +40,3 @@ def open_new_window():
             bg="#101820"
     )  
         gaslow.pack(pady = 10)
-        
-        #                                       put weather here
