@@ -40,3 +40,5 @@ def open_new_window():
             bg="#101820"
     )  
         gaslow.pack(pady = 10)
+        
+        #                                       put weather here
