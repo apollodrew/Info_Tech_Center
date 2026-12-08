@@ -10,7 +10,6 @@ import random
 gasper = random.randint(0, 100)
 # Function to open the new window
 
-#                                       put weather here
 #                                       put gasoline here
 
 # Welcome message
