@@ -1,13 +1,3 @@
-
-import tkinter as tk
-from datetime import datetime
-
-new_window = tk.Tk()
-new_window.title("Car Welcome Screen")
-new_window.geometry("1920x1080")
-new_window.configure(bg="#101820")
-
-# Function to update the clock
 def update_clock():
     now = datetime.now().strftime("%I:%M")
     clock.config(text=now)
